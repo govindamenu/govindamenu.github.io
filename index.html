@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF6EC">
+<meta name="description" content="Меню вегетаріанського ресторану GOvinda">
+<title>Меню GOvinda</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Layout: one calm column of dishes, a sticky pill nav under a large wordmark. Milk, deep green, beige. */
+:root{
+  --bg:#FAF6EC;
+  --surface:#FFFDF8;
+  --ink:#1F3B2D;
+  --muted:#66776A;
+  --line:rgba(31,59,45,.12);
+  --chip-bg:#EFE5CD;
+  --chip-fg:#1F3B2D;
+  --tab-bg:#F1E8D4;
+  --tab-fg:#1F3B2D;
+  --tab-on-bg:#1F3B2D;
+  --tab-on-fg:#FAF6EC;
+  --media-bg:#EDE3CC;
+  --shadow:0 1px 2px rgba(31,59,45,.06),0 14px 32px -16px rgba(31,59,45,.28);
+  --display:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --text:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bar:64px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#13211A;--surface:#1B2D24;--ink:#F3EDDD;--muted:#A5B5A9;--line:rgba(243,237,221,.12);
+    --chip-bg:#2A4033;--chip-fg:#E9DEC6;--tab-bg:#1D3228;--tab-fg:#E9DEC6;--tab-on-bg:#E9DEC6;--tab-on-fg:#17291F;
+    --media-bg:#243A2E;--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 32px -16px rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13211A;--surface:#1B2D24;--ink:#F3EDDD;--muted:#A5B5A9;--line:rgba(243,237,221,.12);
+  --chip-bg:#2A4033;--chip-fg:#E9DEC6;--tab-bg:#1D3228;--tab-fg:#E9DEC6;--tab-on-bg:#E9DEC6;--tab-on-fg:#17291F;
+  --media-bg:#243A2E;--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 32px -16px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+button{font-family:inherit}
+.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1040px;margin:0 auto}
+
+/* Hero */
+.hero{padding-block:34px 22px}
+.hero .inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.hero .inner>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .inner>:nth-child(2){animation-delay:.08s}
+.hero .inner>:nth-child(3){animation-delay:.16s}
+.eyebrow{margin:0;font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.brand{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(3.2rem,15vw,5rem);line-height:.95;letter-spacing:-.01em}
+.demo{margin:6px 0 0;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;color:var(--muted)}
+
+/* Category bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;height:var(--bar);background:var(--bg);border-bottom:1px solid var(--line)}
+@supports (background:color-mix(in srgb,red,blue)){
+  .bar{background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+}
+.tabs{position:relative;display:flex;gap:8px;height:100%;align-items:center;justify-content:safe center;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;border-radius:999px;padding:10px 17px;font-size:.88rem;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;
+  background:var(--tab-bg);color:var(--tab-fg);transition:background-color .35s ease,color .35s ease,transform .2s ease}
+.tab:active{transform:scale(.96)}
+.tab[aria-current="true"]{background:var(--tab-on-bg);color:var(--tab-on-fg)}
+.tab:focus-visible,.card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* Sections */
+.sec{scroll-margin-top:calc(var(--bar) + env(safe-area-inset-top,0px) + 4px);padding-top:38px}
+.sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:12px;margin-bottom:18px}
+.sec-head h2{grid-column:1;margin:0;font-family:var(--display);font-weight:600;font-size:clamp(2rem,9vw,2.6rem);line-height:1;text-wrap:balance}
+.sec-head .lead{grid-column:1;grid-row:2;margin:6px 0 0;color:var(--muted);font-size:.9rem}
+.sec-head .count{grid-column:2;grid-row:1 / span 2;align-self:end;font-size:.78rem;font-weight:600;letter-spacing:.04em;color:var(--muted);padding-bottom:3px}
+
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+@media (min-width:960px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Dish card */
+.card{min-width:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease;
+  animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 70ms)}
+.card:active{transform:scale(.988)}
+@media (hover:hover){.card:hover{transform:translateY(-3px)}.card:hover .media img{transform:scale(1.05)}}
+.media{aspect-ratio:6 / 5;max-width:100%;background:var(--media-bg);overflow:hidden}
+.media-empty{display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.media-empty span{padding:8px 16px;border:1px dashed var(--muted);border-radius:999px;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.price-empty{font-weight:600;color:var(--muted)}
+.media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.body{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;min-width:0}
+.row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.row h3{margin:0;min-width:0;font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.08;text-wrap:balance}
+.price{flex:none;padding:5px 11px;border-radius:999px;background:var(--chip-bg);color:var(--chip-fg);font-size:.9rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.desc{margin:0;color:var(--muted);font-size:.9rem;line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tag{padding:3px 10px;border:1px solid var(--line);border-radius:999px;font-size:.72rem;font-weight:600;letter-spacing:.03em;color:var(--muted)}
+
+.foot{padding-block:56px calc(40px + env(safe-area-inset-bottom,0px));text-align:center}
+.foot p{margin:0}
+.foot .bye{font-family:var(--display);font-size:1.7rem;font-weight:600}
+.foot .small{margin-top:4px;font-size:.78rem;color:var(--muted)}
+.boot{padding:80px 16px;text-align:center;color:var(--muted)}
+
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){
+  .card{animation:rise linear both;animation-delay:0s;animation-timeline:view();animation-range:entry 0% entry 45%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div id="root"><p class="boot">Завантаження меню…</p></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+(function(){
+const h = React.createElement;
+const {useState,useEffect,useRef,useMemo} = React;
+
+
+/* ---------- Меню завантажується з бази Supabase. Редагувати його можна на сторінці admin.html. ---------- */
+const SB_URL='https://htzmzhcxcdtajekeairc.supabase.co';
+const SB_KEY='sb_publishable_Vdbch2RV0peqs57G3LW1cQ_Xw5dFI-n';
+
+function fmtPrice(p){const n=Number(p);return Number.isInteger(n)?String(n):n.toFixed(2).replace('.',',');}
+
+function loadScript(src){
+  return new Promise(function(res,rej){const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+}
+
+/* null — база порожня або недоступна; [] — категорії є, але всі страви приховані */
+async function loadFromDb(){
+  const q='/rest/v1/categories?select=id,name,lead,sort_order,dishes(id,name,description,price,tags,photo_url,sort_order)'
+    +'&order=sort_order.asc,id.asc&dishes.order=sort_order.asc,id.asc';
+  const r=await fetch(SB_URL+q,{headers:{apikey:SB_KEY}});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  const rows=await r.json();
+  if(!rows.length) return null;
+  return rows.map(function(c){
+    return {id:'c'+c.id,title:c.name,lead:c.lead||'',items:(c.dishes||[]).map(function(d){
+      return {id:d.id,name:d.name,desc:d.description||'',price:d.price==null?null:Number(d.price),tags:d.tags||[],image:d.photo_url||undefined};
+    })};
+  }).filter(function(c){return c.items.length;});
+}
+
+function plural(n){
+  const a=n%10,b=n%100;
+  if(a===1&&b!==11) return n+' страва';
+  if(a>=2&&a<=4&&(b<10||b>=20)) return n+' страви';
+  return n+' страв';
+}
+
+function Card(props){
+  const d=props.d;
+  return h('article',{className:'card',style:{'--i':Math.min(props.i,6)}},
+    d.image
+      ? h('div',{className:'media'},h('img',{src:(window.PHOTOS&&window.PHOTOS[d.image])||d.image,alt:d.name,width:960,height:800,loading:'lazy',decoding:'async'}))
+      : h('div',{className:'media media-empty'},h('span',null,'Фото страви')),
+    h('div',{className:'body'},
+      h('div',{className:'row'},h('h3',null,d.name),h('span',{className:'price'+(d.price==null?' price-empty':'')},d.price==null?'Ціна':fmtPrice(d.price)+' ₴')),
+      h('p',{className:'desc'},d.desc),
+      d.tags&&d.tags.length?h('div',{className:'tags'},d.tags.map(function(t){return h('span',{key:t,className:'tag'},t);})):null
+    )
+  );
+}
+
+function App(props){
+  const MENU=props.menu;
+  const [active,setActive]=useState(MENU[0].id);
+  const lock=useRef(false), lockTimer=useRef(0), tabsRef=useRef(null), btnRefs=useRef({}), secRefs=useRef({});
+  const reduce=useMemo(function(){return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);},[]);
+
+  useEffect(function(){
+    let raf=0;
+    function release(){lock.current=false;}
+    function onScroll(){
+      if(lock.current) return;
+      cancelAnimationFrame(raf);
+      raf=requestAnimationFrame(function(){
+        const bar=document.getElementById('bar');
+        const line=(bar?bar.getBoundingClientRect().bottom:0)+24;
+        let cur=MENU[0].id;
+        for(let i=0;i<MENU.length;i++){const el=secRefs.current[MENU[i].id];if(el&&el.getBoundingClientRect().top<=line)cur=MENU[i].id;}
+        if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur=MENU[MENU.length-1].id;
+        setActive(cur);
+      });
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('touchstart',release,{passive:true});
+    window.addEventListener('wheel',release,{passive:true});
+    window.addEventListener('scrollend',release);
+    onScroll();
+    return function(){
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll',onScroll);
+      window.removeEventListener('touchstart',release);
+      window.removeEventListener('wheel',release);
+      window.removeEventListener('scrollend',release);
+    };
+  },[]);
+
+  useEffect(function(){
+    const box=tabsRef.current, b=btnRefs.current[active];
+    if(!box||!b) return;
+    box.scrollTo({left:b.offsetLeft-(box.clientWidth-b.offsetWidth)/2,behavior:reduce?'auto':'smooth'});
+  },[active,reduce]);
+
+  function go(id){
+    const el=secRefs.current[id];
+    if(!el) return;
+    setActive(id);
+    lock.current=true;
+    clearTimeout(lockTimer.current);
+    lockTimer.current=setTimeout(function(){lock.current=false;},1500);
+    el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  }
+
+  return h(React.Fragment,null,
+    h('header',{className:'hero gutter'},
+      h('div',{className:'inner'},
+        h('p',{className:'eyebrow'},'Вегетаріанський ресторан'),
+        h('h1',{className:'brand'},'GOvinda'),
+        props.demo?h('p',{className:'demo'},'Сніданки, закуски, десерти й напої поки що демонстраційні'):null
+      )
+    ),
+    h('div',{className:'bar',id:'bar'},
+      h('nav',{className:'tabs',ref:tabsRef,'aria-label':'Категорії меню'},
+        MENU.map(function(c){
+          return h('button',{key:c.id,type:'button',className:'tab',
+            ref:function(el){btnRefs.current[c.id]=el;},
+            'aria-current':active===c.id?'true':undefined,
+            onClick:function(){go(c.id);}},c.title);
+        })
+      )
+    ),
+    h('main',{className:'gutter'},
+      h('div',{className:'inner'},
+        MENU.map(function(c){
+          return h('section',{key:c.id,id:'cat-'+c.id,className:'sec','aria-labelledby':'h-'+c.id,
+            ref:function(el){secRefs.current[c.id]=el;}},
+            h('div',{className:'sec-head'},
+              h('h2',{id:'h-'+c.id},c.title),
+              h('p',{className:'lead'},c.lead),
+              h('span',{className:'count'},plural(c.items.length))
+            ),
+            h('div',{className:'grid'},c.items.map(function(d,i){return h(Card,{key:d.id||d.name,d:d,i:i});}))
+          );
+        })
+      )
+    ),
+    h('footer',{className:'foot gutter'},
+      h('p',{className:'bye'},'Смачного!'),
+      h('p',{className:'small'},'GOvinda · вегетаріанський ресторан')
+    )
+  );
+}
+
+async function start(){
+  const root=document.getElementById('root');
+  let menu=null;
+  try{menu=await loadFromDb();}catch(e){console.warn('Supabase:',e);}
+  if(menu===null){try{await loadScript('seed.js');menu=window.SEED_MENU;}catch(e){}}
+  if(!menu||!menu.length){root.innerHTML='<p class="boot">Меню оновлюється. Спробуйте трохи пізніше.</p>';return;}
+  const demo=menu.some(function(c){return c.items.some(function(d){return d.price==null;});});
+  ReactDOM.createRoot(root).render(h(App,{menu:menu,demo:demo}));
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+</body>
+</html>
